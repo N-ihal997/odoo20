@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="machine_type_01" model="machine.type">
+        <field name="name">Vending</field>
+    </record>
+
+    <record id="machine_type_02" model="machine.type">
+        <field name="name">Cooler</field>
+    </record>
+
+    <record id="machine_type_03" model="machine.type">
+        <field name="name">Laundry</field>
+    </record>
+</odoo>

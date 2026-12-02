@@ -1,0 +1,33 @@
+# -*- coding: utf-8 -*-
+{
+    'name':'machines',
+    'version':'20.0.1.0.0',
+    'category':'machines/Machines',
+    'summary':'Manages machines easily',
+    'description':"""
+    This module contain the machine master management
+    """,
+    'depends':['base','sale','mail','account'],
+    'data':[
+        'security/ir.access.csv',
+        'security/machine_management_groups.xml',
+        'data/ir_sequence_data.xml',
+        'data/machine_type_demo.xml',
+        'data/service_product_demo.xml',
+        'data/mail_template_close.xml',
+        'data/ir_cron_data_service.xml',
+        'views/machine_management_views.xml',
+        'views/machine_transfer_views.xml',
+        'views/machine_type_views.xml',
+        'views/machine_tags_views.xml',
+        'views/machine_service_views.xml',
+        'views/res_partner_views.xml',
+        'views/machine_parts_views.xml',
+        'views/machine_menu.xml'
+    ],
+    'author':'Amaze_group',
+    'application':True,
+    'license':'LGPL-3',
+
+
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="service_charge_default_product" model="product.product">
+        <field name="name">Service Charge</field>
+        <field name="qty_available">1</field>
+        <field name="list_price">150</field>
+        <field name="type">service</field>
+    </record>
+    <record id="service_charge" model="product.product">
+        <field name="name">For service</field>
+        <field name="qty_available">1</field>
+        <field name="list_price">200</field>
+         <field name="type">service</field>
+    </record>
+</odoo>

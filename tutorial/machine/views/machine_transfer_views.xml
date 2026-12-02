@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_transfer_action" model="ir.actions.act_window">
+        <field name="name">Transfers</field>
+        <field name="res_model">machine.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+<!--    Views-->
+<!--    List-->
+    <record id="machine_transfer_view_list" model="ir.ui.view">
+        <field name="name">machines transfer list</field>
+        <field name="model">machine.transfer</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="transfer_type=='remove'" >
+                <field name="machine_id"/>
+                <field name="serial"/>
+                <field name="customer_id"/>
+                <field name="date"/>
+                <field name="date_of_remove"/>
+                <field name="no_of_days"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+
+<!--    Form-->
+    <record id="machine_transfer_view_form_list" model="ir.ui.view">
+        <field name="name">machines transfer form</field>
+        <field name="model">machine.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="transfer_machine" type="object" string="transfer" invisible="is_removed==True"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="transferred" bg_color="bg-success" invisible="is_transferred==False"/>
+                    <widget name="web_ribbon" title="removed" bg_color="bg-danger" invisible="is_removed==False"/>
+                    <group>
+                        <group>
+                            <field name="machine_id" domain="[('id','in',alternate_ids)]"/>
+                            <field name="alternate_ids" invisible="1"/>
+                            <field name="serial"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="transfer_type"/>
+                            <field name="customer_id" invisible="transfer_type=='remove'"/>
+                            <field name="company_id"/>
+                            <field name="date_of_remove" invisible="transfer_type=='install'"/>
+                            <field name="no_of_days"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <field name="is_transferred" invisible="1"/>
+                        <field name="is_removed" invisible="1"/>
+                    </group>
+                    <group>
+                        <div class="o_horizontal_separator mb-3 text-uppercase fw-bolder small mt-4">Internal Notes
+                            <div>
+                                <field name="internal_notes" placeholder="This note is only for internal purposes"/>
+                            </div>
+                        </div>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+</odoo>
+
+

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_service_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">machine.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--   List -->
+    <record id="machine_service_view_list" model="ir.ui.view">
+        <field name="name">machines service list</field>
+        <field name="model">machine.service</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state=='open'" decoration-success="state == 'started'">
+                <field name="machine_id"/>
+                <field name="customer_id"/>
+                <field name="tech_person_ids" widget="many2many_tags"/>
+                <field name="company_id"/>
+                <field name="date"/>
+                <field name="state"/>
+<!--                <field name="invoice_count" invisible="1"/>-->
+            </list>
+        </field>
+    </record>
+
+
+<!--    Form-->
+    <record id="machine_service_view_form" model="ir.ui.view">
+        <field name="name">machines service form</field>
+        <field name="model">machine.service</field>
+            <field name="arch" type="xml">
+            <form>
+                <header>
+<!--                    <button name="DEMO" type="object" string="Demo check"/>-->
+                    <button name="start_a_service" type="object" string="Start case" class="btn-primary" invisible="state=='started' or state=='done' or state=='cancel'"/>
+                    <button name="close_a_service" type="object" string="Close case" class="btn-secondary" invisible="state=='done' or state=='cancel' or state=='open'"/>
+                    <button name="service_payment" type="object" string="Create an invoice" class="btn-primary" invisible="state=='open' or state=='started' or invoice_count==1 or state=='cancel'"/>
+                    <button name="cancel_a_service" type="object" string="Cancel" invisible="state=='cancel' or invoice_count==1"/>
+                    <field name="state" widget="statusbar" options="{'clickable':1}" statusbar_visible="open,started,done"/>
+                </header>
+                <sheet>
+                     <widget name="web_ribbon" title="Cancelled" bg_color="bg-danger" invisible="state!='cancel'"/>
+                     <widget name="web_ribbon" title="PAID" bg_color="bg-success" invisible="not is_paid"/>
+                     <widget name="web_ribbon" title="SENT" bg_color="gray_ribbon" invisible="not is_sent"/>
+                     <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                     <div name="button_box" position="inside">
+                        <button class="oe_stat_button"
+                                 type="object"
+                                invisible="invoice_count==0"
+                                icon="payments"
+                                 name="view_service_invoice">
+                            <field name="invoice_count" widget="statinfo" string="Invoices" />
+                        </button>
+                     </div>
+                    <group>
+                        <group>
+<!--                            <field name="service_allowed_machine_ids" invisible="1"/>-->
+                            <field name="machine_id" domain="[('state','=','in service')]"/>
+                            <field name="customer_id"/>
+                            <field name="tech_person_ids" widget="many2many_tags" options="{'no_create_edit':True}"/>
+                            <field name="company_id"/>
+                            <field name="invoice_id"/>
+                             <field name="active" invisible="1"/>
+                            <field name="is_paid" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="parts">
+                            <field name="service_parts_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="quantity"/>
+                                    <field name="unit"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Internal Notes">
+                              <field name="internal_notes" placeholder="This note is only for internal purposes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

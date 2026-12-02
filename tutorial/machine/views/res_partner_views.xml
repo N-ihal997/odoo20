@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="res_partners_view_form" model="ir.ui.view">
+        <field name="name">partner.view.form.inherit.machines</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="Machines">
+                    <field name="machine_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="purchase_value"/>
+                            <field name="serial_no"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

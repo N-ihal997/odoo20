@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_machine_management_tech,access.machine.management.tech,machine.management,group_tech_person,r,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_management_manager,access.machine.management.manager,machine.management,group_manager,crud,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_type_tech,access.machine.type.tech,machine.type,group_tech_person,crud
+access_machine_type_manager,access.machine.type.manager,machine.type,group_manager,crud
+access_machine_transfer_tech,access.machine.transfer.tech,machine.transfer,group_tech_person,r,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_transfer_manager,access.machine.transfer.manager,machine.transfer,group_manager,crud,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_tags_tech,access.machine.tags.tech,machine.tags,group_tech_person,crud
+access_machine_tags_manager,access.machine.tags.manager,machine.tags,group_manager,crud
+access_machine_parts,access.machine.parts,machine.parts,base.group_user,crud
+access_machine_service_tech,access.machine.service.tech,machine.service,group_tech_person,ru,"[('tech_person_ids','in',user.id),'|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_service_manager,access.machine.service.manager,machine.service,group_manager,crud,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
