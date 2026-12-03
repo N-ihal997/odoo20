@@ -22,15 +22,6 @@ class PurchaseOrder(models.Model):
         else:
             self.is_attached = False
 
-    # def button(self):
-    #     print()
-    #     company=self.env.company
-    #     if company.is_required:
-    #         self.is_attached=True
-
-
-
-
     def button_confirm(self):
         """"Ensure that a purchase order cannot be confirmed unless at least
          one valid attachment is added."""
@@ -38,7 +29,7 @@ class PurchaseOrder(models.Model):
             attachment = (self.env['ir.attachment'].
                           search([('res_id', 'in', self.id)]))
             if not attachment:
-                raise ValidationError("You can confirm a purchase order without"
+                raise ValidationError("You can't confirm a purchase order without"
                                       " an attachment")
             if not attachment.filtered(
                     lambda a: a.mimetype in ('application/pdf',
