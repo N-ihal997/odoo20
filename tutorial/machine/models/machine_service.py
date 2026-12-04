@@ -198,7 +198,6 @@ class MachineService(models.Model):
             'res_id':self.invoice_id.id,
             'view_mode': 'form',
             'target':'current'
-
         }
 
     def cancel_a_service(self):

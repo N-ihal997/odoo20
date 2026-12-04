@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
-access_employee_request,access.employee.request,employee.request,base.group_user,crud
+access_employee_request_user,access.employee.request.user,employee.request,group_requistion_user,cru
+access_employee_request_head,access.employee.request.head,employee.request,group_requistion_head,rud
+access_employee_request_manager,access.employee.request.manager,employee.request,group_requistion_manager,rud
 access_employee_materials,access.employee.materials,employee.materials,base.group_user,crud

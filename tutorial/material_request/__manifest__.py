@@ -8,6 +8,7 @@
     'license':'LGPL-3',
     'data':[
         'security/ir.access.csv',
+        'security/material_request_groups.xml',
         'data/ir_sequence_data.xml',
         'views/employee_request_views.xml',
         'views/employee_menu.xml'
