@@ -2,7 +2,7 @@
 {
     'name':'Material request',
     'version':'20.0.1.0.0',
-    'depends':['base','hr','sale'],
+    'depends':['base','hr','sale','purchase'],
      'author':'Doe',
     'application':True,
     'license':'LGPL-3',

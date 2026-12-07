@@ -24,3 +24,4 @@ class EmployeeMaterials(models.Model):
     destination_location_id=fields.Many2one('stock.location',
                                             string='Destination')
     material_id=fields.Many2one('employee.request')
+

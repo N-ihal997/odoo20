@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <record id="employee_request_action" model="ir.actions.act_window">
-        <field name="name">Employee Request</field>
+        <field name="name">Request for Materials</field>
         <field name="res_model">employee.request</field>
         <field name="view_mode">list,form</field>
     </record>
@@ -27,8 +27,10 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+<!--                    <button name="qwert" type="object"/>-->
                     <button name="submit" type="object" class="btn-primary" string="Submit" groups="material_request.group_requistion_user"/>
                     <button name="cancel" type="object" class="btn-dark" string="Cancel" groups="material_request.group_requistion_user"/>
+                    <button name="pay" type="object" class="btn-primary" string="Pay" invisible="purchase_order_count==0 or account_line_ids"/>
                     <button name="approve" type="object" class="btn-success" string="Approve" invisible="state!='submit'" groups="material_request.group_requistion_head,material_request.group_requistion_manager"/>
                     <button name="reject" type="object" class="btn-danger" string="Reject" invisible="state!='submit'" groups="material_request.group_requistion_head"/>
                     <field name="state" widget="statusbar" options="{'clickable':1}" statusbar_visible="new,submit"/>
@@ -40,8 +42,16 @@
                                 invisible="purchase_order_count==0"
                                 icon="payments"
                                  name="view_purchase_orders">
-                            <field name="purchase_order_count" widget="statinfo" string="purchases" />
+                            <field name="purchase_order_count" widget="statinfo" string="Purchases" />
                         </button>
+                        <button class="oe_stat_button"
+                                 type="object"
+                                invisible="internal_transfer_count==0"
+                                icon="sync_alt"
+                                 name="view_internal_transfers">
+                            <field name="internal_transfer_count" widget="statinfo" string="Moves" />
+                        </button>
+
                     </div>
                     <h1>
                         <field name="reference_number"/>
@@ -65,10 +75,21 @@
                                     <field name="quantity"/>
                                     <field name="medium_of_retrieval"/>
                                     <field name="seller_ids" invisible="medium_of_retrieval!='po'"/>
-                                    <field name="source_location_id" invisible="medium_of_retrieval!='INT'"/>
-                                    <field name="destination_location_id" invisible="medium_of_retrieval!='INT'"/>
+                                    <field name="source_location_id" domain="[('usage', 'in','internal')]" invisible="medium_of_retrieval!='INT'"/>
+                                    <field name="destination_location_id" domain="[('usage', 'in','internal')]" invisible="medium_of_retrieval!='INT'"/>
                                 </list>
                             </field>
+                        </page>
+                        <page string="Bill lines">
+                            <field name="account_line_ids" invisibe="not account_line_ids">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal"/>
+                                </list>
+                            </field>
+
                         </page>
                     </notebook>
                 </sheet>
