@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="stock_picking_view_form" model="ir.ui.view">
+        <field name="name">stock.view.form.inherit.partial</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//header/button[@name='button_validate']" position="after">
+                <button name="button_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not is_user or state!='to approve'"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="is_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
