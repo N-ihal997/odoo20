@@ -23,7 +23,9 @@
         'views/machine_service_views.xml',
         'views/res_partner_views.xml',
         'views/machine_parts_views.xml',
-        'views/machine_menu.xml'
+        'views/machine_menu.xml',
+        'report/ir_actions_report.xml',
+        'report/ir_actions_report_templates.xml'
     ],
     'author':'Amaze_group',
     'application':True,

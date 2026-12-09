@@ -33,6 +33,10 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="%(machine.action_report_machinetransfer)d"
+                            string="Print"
+                            type="action"
+                            class="oe_highlight"/>
                     <button name="transfer_machine" type="object" string="transfer" invisible="is_removed==True"/>
                 </header>
                 <sheet>

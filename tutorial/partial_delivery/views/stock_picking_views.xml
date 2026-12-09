@@ -10,10 +10,10 @@
                         string="Approve"
                         type="object"
                         class="btn-primary"
-                        invisible="not is_user or state!='to approve'"/>
+                        invisible="not is_user or state !='to approve' or state =='done'"/>
             </xpath>
             <xpath expr="//field[@name='origin']" position="after">
-                <field name="is_user"/>
+                <field name="is_user" invisible="1"/>
             </xpath>
         </field>
     </record>

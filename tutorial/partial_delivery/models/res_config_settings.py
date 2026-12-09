@@ -21,12 +21,15 @@ class ResConfigSettings(models.TransientModel):
             'stock_settings.user_ids',self.user_ids.ids
         )
 
+
     def get_values(self):
         """get value of config settings m2m field"""
         res = super(ResConfigSettings, self).get_values()
         param = self.env['ir.config_parameter'].sudo().get_str(
             'stock_settings.user_ids', default='[]')
+        print("List",param)
         res.update(
+            # user_ids=[Command.set([param])],
             user_ids=[Command.set(literal_eval(param))],
         )
         return res

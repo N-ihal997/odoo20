@@ -12,7 +12,7 @@ class StockPicking(models.Model):
         ('confirmed', 'Waiting'),
 
         ('assigned', 'Ready'),
-        ('to approve', 'Approve'),
+        ('to approve', 'To review'),
         ('done', 'Done'),
         ('cancel', 'Cancelled'),
     ], string='Status', compute='_compute_state',
@@ -33,9 +33,7 @@ class StockPicking(models.Model):
         param = self.env['ir.config_parameter'].sudo().get_str(
             'stock_settings.user_ids')
         users = self.env['res.users'].browse(literal_eval(param))
-        print(users)
         user = self.env.user
-        print(int(user))
         if int(user) in users.ids:
             self.is_user=True
         else:
@@ -44,19 +42,26 @@ class StockPicking(models.Model):
 
 
     def button_validate(self):
-        print(self.move_ids)
-
-        validation=self.move_ids.mapped('product_id.is_partial_delivery')
-        print(validation)
-        if not all(validation):
-            print("One product is false")
-            self.state='to approve'
+        print(self.env.context)
+        if self.env.context.get('default_show_transfers') == False:
+            return super().button_validate()
         else:
-            super().button_validate()
+            for picking in self:
+                print("Picking", picking)
+                partial_moves = picking.move_ids.filtered(
+                    lambda m: m.product_uom_qty != m.quantity
+                )
+                print("Partial", partial_moves)
 
-
-
+                for move in partial_moves:
+                    print("move", move)
+                    if not move.product_id.is_partial_delivery:
+                        print('product', move.product_id.name)
+                        self.state = 'to approve'
+                        return
+            return super().button_validate()
 
     def button_approve(self):
-        self.state='done'
+        return super().button_validate()
+
 

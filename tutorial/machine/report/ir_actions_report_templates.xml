@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_machinetransfer_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <h2>Transfer Report</h2>
+                    <div class="page">
+                        <p> <span t-field="o.machine_id"/></p>
+                        <p>Customer: <span t-field="o.customer_id.name"/></p>
+                        <p>Serial:<span t-field="o.serial"/></p>
+                    </div>
+                    <div class="page">
+                        <p>Transfer type: <span t-field="o.transfer_type"/> </p>
+                        <p>Date of transfer: <span t-field="o.date"/></p>
+                        <p>Date of removal: <span t-field="o.date_of_remove"/> </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
