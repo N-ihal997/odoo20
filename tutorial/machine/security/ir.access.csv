@@ -10,3 +10,4 @@ access_machine_tags_manager,access.machine.tags.manager,machine.tags,group_manag
 access_machine_parts,access.machine.parts,machine.parts,base.group_user,crud
 access_machine_service_tech,access.machine.service.tech,machine.service,group_tech_person,ru,"[('tech_person_ids','in',user.id),'|', ('company_id', '=', False), ('company_id','in', company_ids)]"
 access_machine_service_manager,access.machine.service.manager,machine.service,group_manager,crud,"['|', ('company_id', '=', False), ('company_id','in', company_ids)]"
+access_machine_transfer_report_wizard,access.machine.transfer.report.wizard,machine.transfer.report.wizard,base.group_user,crud

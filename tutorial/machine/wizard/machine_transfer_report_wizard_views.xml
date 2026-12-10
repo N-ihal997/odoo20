@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_transfer_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Transfer Report</field>
+        <field name="res_model">machine.transfer.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <record id="machine_transfer_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">machine.transfer.report.wizard.view.form</field>
+        <field name="model">machine.transfer.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <group>
+                    <field name="customer_ids" widget="many2many_tags"/>
+                    <field name="machine_ids" widget="many2many_tags"/>
+                    <field name="transfer_type"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" type="object" string="Print" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="machine_transfer_report_action" model="ir.actions.report">
+        <field name="name">Transfer report</field>
+        <field name="model">machine.transfer</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">machine.machine_transfer_report</field>
+    </record>
+
+
+     <template id="machine_transfer_report">
+        <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    
+                </t>
+        </t>
+    </template>
+
+</odoo>

@@ -23,11 +23,17 @@
                 action="machine_service_action"
                 sequence="3"/>
 
+      <menuitem id="report_menu"
+                name="Report"
+                parent="machine_main_menu"
+                action="machine_transfer_report_wizard_action"
+                sequence="4"/>
+
       <menuitem id="machine_settings_menu"
                 name="Settings"
                 parent="machine_main_menu"
                 groups="machine.group_manager"
-                sequence="4 "/>
+                sequence="5"/>
 
       <menuitem id="machine_types_menu"
                 name="types"
