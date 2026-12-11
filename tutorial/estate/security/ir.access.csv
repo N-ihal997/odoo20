@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_estate_properties,estate,estate.properties,base.group_user,crud
+access_estate_properties_type,estate,estate.properties.type,base.group_user,crud
+access_estate_properties_tags,estate,estate.properties.tag,base.group_user,crud
+access_estate_properties_offer,estate,estate.properties.offer,base.group_user,crud

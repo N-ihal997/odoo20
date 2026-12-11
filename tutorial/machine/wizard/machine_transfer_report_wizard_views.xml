@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_transfer_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Transfer Report</field>
+        <field name="res_model">machine.transfer.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="machine_transfer_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">machine.transfer.report.wizard.view.form</field>
+        <field name="model">machine.transfer.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <group>
+                    <field name="customer_ids" widget="many2many_tags"/>
+                    <field name="machine_ids" widget="many2many_tags"/>
+                    <field name="transfer_type"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" type="object" string="Print" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="machine_transfer_report_action" model="ir.actions.report">
+        <field name="name">Transfer report</field>
+        <field name="model">machine.transfer</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">machine.machine_transfer_report</field>
+    </record>
+
+     <template id="machine_transfer_report">
+        <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <t t-set="unique_machines"
+                           t-value="len(set(docs.mapped('machine_id')))==1"/>
+                        <t t-set="unique_customers"
+                           t-value="len(set(docs.mapped('customer_id')))==1"/>
+                        <h1 class="text-center">Machine transfers</h1>
+<!--installations-->
+                        <t t-if="docs.filtered(lambda x: x.transfer_type=='install')">
+                            <t t-set="install_docs"
+                               t-value="docs.filtered(lambda x: x.transfer_type=='install')"/>
+                            <t t-set="unique_machines"
+                               t-value="len(set(install_docs.mapped('machine_id')))==1"/>
+                            <t t-set="unique_customers"
+                               t-value="len(set(install_docs.mapped('customer_id')))==1"/>
+                            <t t-set="unique_serial"
+                               t-value="len(set(install_docs.mapped('serial')))==1"/>
+                            <h2 class="text-left mb-0" style="color:#28a745; line-height:1.1;">All installations:</h2>
+                            <div class="text-center mt-0">
+                                <h3><strong t-if="unique_machines" style="color:#188456;">
+                                  Machine:<span t-field="install_docs[0].machine_id"/>
+                                </strong></h3>
+                                <h3><strong t-if="unique_customers" style="color:#188456;">
+                                    Customer:<span t-field="install_docs[0].customer_id"/>
+                                </strong></h3>
+                                <h3><strong t-if="unique_serial" style="color:#188456;">
+                                    Serial no:<span t-field="install_docs[0].serial"/>
+                                </strong></h3>
+                            </div>
+                                <table class="table table-bordered table-sm mb-4" style="border: 3px solid black; background-color:#28a745; ">
+                                <thead class="table-primary">
+                                    <tr style="border: 3px solid black;">
+                                        <th t-if="not unique_machines" class="text-center" ><strong style="color:#000000;">Machine</strong></th>
+                                        <th t-if="not unique_serial" class="text-center"><strong style="color:#000000;">Serial no</strong></th>
+                                        <th t-if="not unique_customers" class="text-center"><strong style="color:#000000;">Customer</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="docs.filtered(lambda x: x.transfer_type=='install')" t-as="o" style="border: 3px solid black;">
+                                        <td t-if="not unique_machines" class="text-left" style="color:#000000;"><span t-field="o.machine_id"/></td>
+                                        <td t-if="not unique_serial" class="text-left" style="color:#000000;"><span t-field="o.serial" /></td>
+                                        <td t-if="not unique_customers" class="text-left" style="color:#000000;"><span t-field="o.customer_id.name"/></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="border: 3px solid black;">
+                                        <td colspan="5" class="text-start">
+                                            <strong style="color:#0000FF;">Total: <span t-out="len(docs.filtered(lambda x: x.transfer_type=='install'))"/></strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+<!--Removal-->
+                        <t t-if="docs.filtered(lambda x: x.transfer_type=='remove')">
+                            <t t-set="remove_docs"
+                               t-value="docs.filtered(lambda x: x.transfer_type=='remove')"/>
+                            <t t-set="unique_machines"
+                               t-value="len(set(remove_docs.mapped('machine_id')))==1"/>
+                            <t t-set="unique_serial"
+                               t-value="len(set(remove_docs.mapped('serial')))==1"/>
+                            <h2 class="text-left mb-0" style="line-height:1.1; color:#de0a26;">All removals:</h2>
+                            <div class="text-center mt-0">
+                                <h3><strong t-if="unique_machines" style="color:#bc0820;">
+                                    Machine:<span t-field="remove_docs[0].machine_id"/>
+                                </strong> </h3>
+                                <h3><strong t-if="unique_serial" style="color:#bc0820;">
+                                    Serial no:<span t-field="remove_docs[0].serial"/>
+                                </strong></h3>
+                            </div>
+                            <table class="table table-bordered table-sm mb-4" style="border: 3px solid black; background-color:#e31f38;">
+                                <thead class="table-primary">
+                                    <tr style="border: 3px solid black;">
+                                        <th t-if="not unique_machines" class="text-center"><strong style="color:#000000;">Machine</strong></th>
+                                        <th t-if="not unique_serial" class="text-center"><strong style="color:#000000;">Serial no</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="docs.filtered(lambda x: x.transfer_type=='remove')" t-as="o" style="border: 3px solid black;">
+                                        <td t-if="not unique_machines" class="text-left" style="color:#000000;"><span t-field="o.machine_id"/></td>
+                                        <td t-if="not unique_serial" class="text-left" style="color:#000000;"><span t-field="o.serial"/></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="border: 3px solid black;">
+                                        <td colspan="5" class="text-start">
+                                            <strong style="color:#0000FF;">Total: <span t-out="len(docs.filtered(lambda x: x.transfer_type=='remove'))"/></strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+        </t>
+    </template>
+</odoo>
