@@ -83,11 +83,6 @@ class MachineTransfer(models.Model):
                     ]
                 })
 
-
-
-
-
-
     def transfer_machine(self):
         """To transfer a machine"""
         for record in self:
@@ -107,7 +102,6 @@ class MachineTransfer(models.Model):
                 record.write({
                     'is_removed':True
                 })
-
 
     @api.depends('date','date_of_remove')
     def _compute_number_of_days(self):

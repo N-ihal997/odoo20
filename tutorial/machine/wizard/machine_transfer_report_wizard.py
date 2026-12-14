@@ -29,6 +29,7 @@ class MachineTransferReportWizard(models.TransientModel):
 
 
     def action_print_report(self):
+        """Print a report of transfers based on some filters"""
         domain = []
         if self.date_from:
             domain.append(('date', '>=', self.date_from))
@@ -40,10 +41,6 @@ class MachineTransferReportWizard(models.TransientModel):
             domain.append(('machine_id', 'in', self.machine_ids.ids))
         if self.transfer_type:
             domain.append(('transfer_type', '=', self.transfer_type))
-        data={
-            'transfer_type':self.transfer_type,
-        }
-        print(data)
         print(domain)
         transfers = self.env['machine.transfer'].search(domain)
         if not transfers:
