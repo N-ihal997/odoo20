@@ -4,17 +4,17 @@
         <record model="ir.module.category" id="module_category_machine_management">
            <field name="name">Machines</field>
            <field name="sequence">5</field>
-       </record>
+        </record>
         <record model="res.groups.privilege" id="res_groups_privilege_machine">
            <field name="name">Machine Management</field>
            <field name="category_id" ref="module_category_machine_management"/>
-       </record>
-<!--        tech person group-->
+        </record>
+        <!--tech person group-->
         <record id="group_tech_person" model="res.groups">
             <field name="name">Tech person</field>
             <field name="privilege_id" ref="res_groups_privilege_machine" />
         </record>
-<!--        Manager-->
+        <!--Manager-->
         <record id="group_manager" model="res.groups">
            <field name="name">Manager</field>
            <field name="privilege_id" ref="res_groups_privilege_machine" />

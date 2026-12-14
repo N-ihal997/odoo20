@@ -1,8 +1,20 @@
 # -*- coding: utf-8 -*-
 
+import io
+import json
+import base64
 
+
+from datetime import datetime,date
+from dateutil.rrule import rrule, DAILY
 from odoo import api,fields,models
 from odoo.exceptions import ValidationError
+from odoo.tools import date_utils,json_default
+
+try:
+    from odoo.tools.misc import xlsxwriter
+except ImportError:
+    import xlsxwriter
 
 
 class MachineTransferReportWizard(models.TransientModel):
@@ -30,6 +42,8 @@ class MachineTransferReportWizard(models.TransientModel):
 
     def action_print_report(self):
         """Print a report of transfers based on some filters"""
+        if self.date_from > self.date_to:
+            raise ValidationError("Date must be before date")
         domain = []
         if self.date_from:
             domain.append(('date', '>=', self.date_from))
@@ -43,11 +57,50 @@ class MachineTransferReportWizard(models.TransientModel):
             domain.append(('transfer_type', '=', self.transfer_type))
         print(domain)
         transfers = self.env['machine.transfer'].search(domain)
+        print(transfers)
         if not transfers:
             raise ValidationError("No transfers found")
-        print(transfers)
         return self.env.ref(
             'machine.machine_transfer_report_action'
         ).report_action(transfers)
+
+
+    def action_print_blank_xlsx(self):
+        if self.date_from>self.date_to:
+            raise ValidationError("Date must be before date")
+        domain = []
+        if self.date_from:
+            domain.append(('date', '>=', self.date_from))
+        if self.date_to:
+            domain.append(('date', '<=', self.date_to))
+        if self.customer_ids:
+            domain.append(('customer_id', 'in', self.customer_ids.ids))
+        if self.machine_ids:
+            domain.append(('machine_id', 'in', self.machine_ids.ids))
+        if self.transfer_type:
+            domain.append(('transfer_type', '=', self.transfer_type))
+        print(domain)
+        transfers = self.env['machine.transfer'].search(domain)
+        print(transfers)
+        data = {
+            'date_from': self.date_from,
+            'date_to': self.date_to,
+            'customer_ids': self.customer_ids.ids,
+            'machine_ids': self.machine_ids.ids,
+            'transfer_type': self.transfer_type,
+        }
+        return {
+            'type' : 'ir.actions.report',
+            'data':{'model':'machine.transfer.report.wizard',
+                    'options':json.dumps(data, default=json_default),
+                    'output_format': 'xlsx',
+                    'report_name':'Transfer Report',
+                    },
+            'report_type': 'xlsx',
+        }
+
+    def get_xlsx_report(self, data, response):
+        print("Getting xlsx report")
+
 
 

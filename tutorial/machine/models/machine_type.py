@@ -10,7 +10,11 @@ class MachineType(models.Model):
 
     name=fields.Char(string='Types')
 
-    _check_types = models.Constraint(
-        'unique(name)',
-        'The type name should be unique',
-    )
+    # _check_types = models.Constraint(
+    #     'unique(name)',
+    #     'The type name should be unique',
+    # )
+
+    _sql_constraints = [
+        ('check_types', 'unique(name)', 'The type name should be unique'),
+    ]

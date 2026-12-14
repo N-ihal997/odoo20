@@ -22,7 +22,9 @@
                     <field name="transfer_type"/>
                 </group>
                 <footer>
-                    <button name="action_print_report" type="object" string="Print" class="btn-primary"/>
+                    <button name="action_print_report" type="object" string="Print pdf report" class="btn-primary"/>
+                    <button name="action_print_blank_xlsx" type="object" string="Export xlsx" class="btn-primary"/>
+                    <button string="CANCEL" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
@@ -44,7 +46,7 @@
                         <t t-set="unique_customers"
                            t-value="len(set(docs.mapped('customer_id')))==1"/>
                         <h1 class="text-center">Machine transfers</h1>
-<!--installations-->
+                        <!--installations-->
                         <t t-if="docs.filtered(lambda x: x.transfer_type=='install')">
                             <t t-set="install_docs"
                                t-value="docs.filtered(lambda x: x.transfer_type=='install')"/>
@@ -90,7 +92,7 @@
                                 </tfoot>
                             </table>
                         </t>
-<!--Removal-->
+                        <!--Removal-->
                         <t t-if="docs.filtered(lambda x: x.transfer_type=='remove')">
                             <t t-set="remove_docs"
                                t-value="docs.filtered(lambda x: x.transfer_type=='remove')"/>
