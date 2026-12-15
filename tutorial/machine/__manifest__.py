@@ -27,11 +27,14 @@
         'views/machine_parts_views.xml',
         'wizard/machine_transfer_report_wizard_views.xml',
         'views/machine_menu.xml',
-
     ],
+    'assets': {
+            'web.assets_backend': [
+                  'machine/static/src/js/action_manager.js'
+            ],
+    },
     'author':'Amaze_group',
     'application':True,
     'license':'LGPL-3',
-
 
 }

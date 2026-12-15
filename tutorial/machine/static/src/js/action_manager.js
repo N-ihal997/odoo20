@@ -21,3 +21,17 @@ registry.category("ir.actions.report handlers").add("xlsx", async function (acti
               });
    }
 });
+// registry.category("ir.actions.report handlers").add("xlsx", async function (action,options,env) {
+//    if (action.report_type === 'xlsx') {
+//        env.services.ui.block()
+//        try {
+//            await download({
+//                url: '/xlsx_reports',
+//                data: action.data,
+//            });
+//        } finally {
+//            env.services.ui.unblock()
+//        }
+//        return true
+//    }
+// });
