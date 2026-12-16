@@ -52,7 +52,6 @@ class StockPicking(models.Model):
                     lambda m: m.product_uom_qty != m.quantity
                 )
                 print("Partial", partial_moves)
-
                 for move in partial_moves:
                     print("move", move)
                     if not move.product_id.is_partial_delivery:

@@ -15,10 +15,14 @@ class XLSXReportController(http.Controller):
     def get_report_xlsx(self, model, options, output_format, report_name):
         """xlsx report"""
         report_obj = request.env[model].with_user(request.session.uid)
+        print("Controller",report_obj)
         options = json.loads(options)
+        print("Controller",options)
         token = 'dummy-because-api-expects-one'
+        print("Controller",token)
         try:
             if output_format == 'xlsx':
+                print("Controller",output_format)
                 response = request.make_response(
                     None,
                     headers=[
@@ -26,6 +30,7 @@ class XLSXReportController(http.Controller):
                         ('Content-Disposition', content_disposition(report_name + '.xlsx'))
                     ]
                 )
+                print("Controller",response)
                 report_obj.get_xlsx_report(options, response)
             response.set_cookie('fileToken', token)
             return response
