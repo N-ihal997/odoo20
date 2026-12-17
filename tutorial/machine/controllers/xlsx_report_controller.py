@@ -2,11 +2,14 @@
 
 
 import json
+from fileinput import filename
+
 from odoo import http
 from odoo.http import request
 from odoo.http.stream import content_disposition
 from odoo.http.dispatcher import serialize_exception
 from odoo.tools import html_escape
+
 
 class XLSXReportController(http.Controller):
     """Xlsx Report controller"""
@@ -42,3 +45,4 @@ class XLSXReportController(http.Controller):
                 'data': se
             }
             return request.make_response(html_escape(json.dumps(error)))
+

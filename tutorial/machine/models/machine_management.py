@@ -359,8 +359,7 @@ class MachineManagement(models.Model):
         """Creating a new recurring service for the machines.It also checks
         whether a service already existed there for machine if exist it skip
         that machine record else it will create a new service for machines that
-        already beign in service state."""
-        print(self)
+        already begin in service state."""
         intervals = {
             'weekly':relativedelta(weeks=1),
             'monthly':relativedelta(months=1),

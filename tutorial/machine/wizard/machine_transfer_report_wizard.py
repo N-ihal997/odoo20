@@ -36,68 +36,12 @@ class MachineTransferReportWizard(models.TransientModel):
                                               ('remove','Remove')],
                                               string='Transfer Type')
 
-    # def get_domain(self):
-    #     """To retrieve the domain that helpful to use them in both pdf and xl report
-    #     printing"""
-    #     domain = []
-    #     if self.date_from:
-    #         domain.append(('date', '>=', self.date_from))
-    #     if self.date_to:
-    #         domain.append(('date', '<=', self.date_to))
-    #     if self.customer_ids:
-    #         domain.append(('customer_id', 'in', self.customer_ids.ids))
-    #     if self.machine_ids:
-    #         domain.append(('machine_id', 'in', self.machine_ids.ids))
-    #     if self.transfer_type:
-    #         domain.append(('transfer_type', '=', self.transfer_type))
-    #     return domain
-    #
-    # def action_print_report(self):
-    #     """Print a PDF report of transfers based on some filters"""
-    #     if self.date_from > self.date_to:
-    #         raise ValidationError("Date must be before date")
-    #     transfers = self.env['machine.transfer'].search(self.get_domain())
-    #     print(transfers)
-    #     if not transfers:
-    #         raise ValidationError("No transfers found")
-    #     return self.env.ref(
-    #         'machine.machine_transfer_report_action'
-    #     ).report_action(transfers)
+
 
     def action_print_report(self):
-        query="""
-              SELECT id 
-              FROM machine_transfer
-              WHERE active=true
-              """
-        params=[]
-        if self.date_from:
-            query+="AND date >= %s "
-            params.append(self.date_from)
-        if self.date_to:
-            query+="AND date <= %s "
-            params.append(self.date_to)
-        if self.customer_ids:
-            query+="AND customer_id IN %s "
-            params.append(tuple(self.customer_ids.ids))
-        if self.machine_ids:
-            query+="AND machine_id IN %s "
-            params.append(tuple(self.machine_ids.ids))
-        if self.transfer_type:
-            query+="AND transfer_type = %s "
-            params.append(self.transfer_type)
-        query +="ORDER BY date,id"
-        print("Query=",query)
-        print("Params=",params)
-        self.env.cr.execute(query,params)
-        ids=[row[0] for row in self.env.cr.fetchall()]
-        print("ids=",ids)
-        if not ids:
-            raise ValidationError("No transfers found")
-        return self.env.ref(
-            'machine.machine_transfer_report_action'
-        ).report_action(ids)
-
+        """Function for printing report data in PDF"""
+        return (self.env.ref('machine.machine_transfer_report_action').
+                report_action(self))
 
 
     def action_print_blank_xlsx(self):

@@ -6,3 +6,4 @@ from .import machine_tags
 from .import machine_parts
 from .import machine_service
 from .import res_partner
+from .import machine_transfers_report_temp
