@@ -11,7 +11,7 @@
         <field name="name">machines service list</field>
         <field name="model">machine.service</field>
         <field name="arch" type="xml">
-            <list decoration-info="state=='open'" decoration-success="state == 'started'">
+            <list decoration-info="state=='open'" decoration-success="state == 'started'" decoration-primary="state=='request'">
                 <field name="machine_id"/>
                 <field name="customer_id"/>
                 <field name="tech_person_ids" widget="many2many_tags"/>
@@ -32,9 +32,10 @@
             <form>
                 <header>
 <!--                    <button name="DEMO" type="object" string="Demo check"/>-->
-                    <button name="start_a_service" type="object" string="Start case" class="btn-primary" invisible="state=='started' or state=='done' or state=='cancel'"/>
-                    <button name="close_a_service" type="object" string="Close case" class="btn-secondary" invisible="state=='done' or state=='cancel' or state=='open'"/>
-                    <button name="service_payment" type="object" string="Create an invoice" class="btn-primary" invisible="state=='open' or state=='started' or invoice_count==1 or state=='cancel'"/>
+                    <button name="accept_a_request" type="object" string="Accept" class="btn-primary" invisible="state=='started' or state=='done' or state=='cancel' or state=='open'"/>
+                    <button name="start_a_service" type="object" string="Start case" class="btn-primary" invisible="state=='started' or state=='done' or state=='cancel' or state=='request'"/>
+                    <button name="close_a_service" type="object" string="Close case" class="btn-secondary" invisible="state=='done' or state=='cancel' or state=='open' or state=='request'"/>
+                    <button name="service_payment" type="object" string="Create an invoice" class="btn-primary" invisible="state=='open' or state=='started' or invoice_count==1 or state=='cancel' or state=='request'"/>
                     <button name="cancel_a_service" type="object" string="Cancel" invisible="state=='cancel' or invoice_count==1"/>
                     <field name="state" widget="statusbar" options="{'clickable':1}" statusbar_visible="open,started,done"/>
                 </header>

@@ -16,6 +16,7 @@
         'data/service_product_demo.xml',
         'data/mail_template_close.xml',
         'data/ir_cron_data_service.xml',
+        'data/portal_entry_data.xml',
         'report/ir_actions_report.xml',
         'report/ir_actions_report_templates.xml',
         'views/machine_management_views.xml',
@@ -26,6 +27,7 @@
         'views/res_partner_views.xml',
         'views/machine_parts_views.xml',
         'wizard/machine_transfer_report_wizard_views.xml',
+        'views/service_form_views.xml',
         'views/machine_menu.xml',
     ],
     'assets': {

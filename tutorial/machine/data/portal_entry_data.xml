@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_services" model="portal.entry">
+        <field name="name">Your services</field>
+        <field name="description">Your service details</field>
+        <field name="url">/my/services</field>
+        <field name="image" type="bytes" file="machine/static/tasks.svg"/>
+        <field name="placeholder_count">service_count</field>
+        <field name="category">service_category</field>
+        <field name="sequence" eval="110"/>
+    </record>
+</odoo>

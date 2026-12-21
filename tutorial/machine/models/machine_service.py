@@ -29,7 +29,8 @@ class MachineService(models.Model):
                                 string="Technician",
                                 tracking=True,
                                  required=True)
-    state=fields.Selection([('open','Open'),
+    state=fields.Selection([('request','Requested'),
+                            ('open','Open'),
                             ('started','Started'),
                             ('done','Done'),
                             ('cancel','Cancelled'),],
@@ -109,7 +110,11 @@ class MachineService(models.Model):
 
 
 
-
+    def accept_a_request(self):
+        """To accept a request"""
+        for record in self:
+            if record.state=='request':
+                record.state = 'open'
 
     def start_a_service(self):
         """Define button function  to start a service case"""
