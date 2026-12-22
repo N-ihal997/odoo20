@@ -6,7 +6,7 @@
                 <div class="container p-5 my-5 border">
                     <div class="row">
                         <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
-                            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
+<!--                            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">-->
                                 <h1 class="h2-fs">Service Creation</h1>
                                 <p class="lead">Create a service request for your machine.</p>
                                 <div t-if="error" class="alert alert-danger">
@@ -20,7 +20,7 @@
                                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                     <div class="mb-3">
                                         <label class="from-label fw-semibold">Customer</label>
-                                        <input type="text" class="form-control" t-att-value="customer.name"/>
+                                        <input type="text" class="form-control" t-att-value="customer.name" readonly="True"/>
                                     </div>
                                     <div class="mb-3">
                                         <label class="from-label fw-semibold" for="machine_id">Machine *</label>
@@ -45,7 +45,7 @@
                                         Submit
                                     </button>
                                 </form>
-                            </div>
+<!--                            </div>-->
                         </div>
                         <div class="col-12 col-lg-5 offset-lg-1">
                                 <img src="/machine/static/service-and-repair.jpg" class="img img-fluid rounded" alt="service and repair" loading="lazy"/>

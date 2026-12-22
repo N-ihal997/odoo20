@@ -28,6 +28,7 @@
         'views/machine_parts_views.xml',
         'wizard/machine_transfer_report_wizard_views.xml',
         'views/service_form_views.xml',
+        'views/customer_services_views.xml',
         'views/machine_menu.xml',
     ],
     'assets': {
@@ -40,3 +41,6 @@
     'license':'LGPL-3',
 
 }
+
+
+

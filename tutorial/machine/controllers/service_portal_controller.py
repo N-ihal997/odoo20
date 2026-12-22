@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-
+from PIL.ImageChops import offset
 
 from odoo import http,Command
 from odoo.http import request
 from markupsafe import Markup
 from odoo.release import description
 from odoo import fields
+
 
 
 
@@ -47,7 +48,7 @@ class ServicePortalController(http.Controller):
         existing_service = request.env['machine.service'].sudo().search([
             ('machine_id','=', machine.id),
             ('customer_id', '=', partner.id),
-            ('state', '=', 'request')
+            ('state', 'in', ['request','started'])
         ])
         print(existing_service)
         if not existing_service:
@@ -88,7 +89,7 @@ class ServicePortalController(http.Controller):
                     'machines': self._get_customer_machines(),
                     'customer': partner,
                     'error': (
-                        "A service request for your %s already pending."
+                        "%s is already associated with a service."
                     )%machine.name,
                 }
             )
@@ -96,7 +97,6 @@ class ServicePortalController(http.Controller):
     @http.route('/website/service/success/', type='http', auth='user', website=True)
     def service_success(self):
         return request.render('machine.service_created_template',)
-
 
 
 
