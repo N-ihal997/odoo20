@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="category_template_highlight" name="Machines">
+        <section class="categories_section py-5">
+            <div class="container">
+                <div class="machines_container row g-4">
+                    <div class="col-12 text-center text-muted py-3">
+                        Loading latest machines...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="category_highlight_snippet" inherit_id="website.snippets" name="Category Highlight Snippet">
+
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t snippet-group="machines_group"
+               t-snippet="website.s_snippet_group"
+               string="Machines"
+               t-thumbnail="/machine_website/static/service.svg"/>
+        </xpath>
+
+        <!-- 2. Register your actual snippet inside snippet_structure and link it via group="..." -->
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="machine_website.category_template_highlight"
+               string="Machines"
+               group="machines_group"/>
+        </xpath>
+    </template>
+</odoo>

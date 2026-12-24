@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="portal_my_home_menu_service" name="Portal layout : service entries" inherit_id="portal.portal_breadcrumbs" priority="35">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li name="services_breadcrumb" t-if="page_name == 'service'" t-attf-class="breadcrumb-item #{'active ' if not service else ''}">
+                <a t-if="service" t-attf-href="/my/services?{{ keep_query() }}">Services</a>
+                <t t-else="">Services</t>
+            </li>
+        </xpath>
+    </template>
+        <template id="portal_my_services" name="My Services">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-if="not services">
+                    <div class="alert alert-info">
+                        You don't have any service records yet.
+                    </div>
+                </t>
+                <t t-if="services">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="active o_not_editable">
+                                    <th name="machine">Machine</th>
+                                    <th name="service_date">Service Date</th>
+                                    <th name="description">Description</th>
+                                    <th name="status">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="services" t-as="service">
+                                    <tr>
+                                        <td>
+                                            <span t-field="service.machine_id"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="service.date"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="service.description"/>
+                                        </td>
+                                        <td>
+                                            <span t-if="service.state == 'request'"
+                                                  class="badge text-bg-warning">
+                                                Requested
+                                            </span>
+                                            <span t-elif="service.state == 'open'"
+                                                  class="badge text-bg-info">
+                                                Open
+                                            </span>
+                                            <span t-elif="service.state == 'started'"
+                                                  class="badge text-bg-primary">
+                                                Started
+                                            </span>
+                                            <span t-elif="service.state == 'done'"
+                                                  class="badge text-bg-success">
+                                                Done
+                                            </span>
+                                            <span t-elif="service.state == 'cancel'"
+                                                  class="badge text-bg-danger">
+                                                Cancelled
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    </data>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <template id="service_form_template" name="Service Form">
+            <t t-call="website.layout">
+                <div class="container p-5 my-5 border">
+                    <div class="row">
+                        <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
+<!--                            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">-->
+                                <h1 class="h2-fs">Service Creation</h1>
+                                <p class="lead">Create a service request for your machine.</p>
+                                <div t-if="error" class="alert alert-danger">
+                                    <t t-out="error"/>
+                                </div>
+
+                                <div t-if="not machines" class="alert alert-warning" >
+                                    There are no machines registered under your account.
+                                </div>
+                                <form action="/website/service/create" method="POST">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="mb-3">
+                                        <label class="from-label fw-semibold">Customer</label>
+                                        <input type="text" class="form-control" t-att-value="customer.name" readonly="True"/>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="from-label fw-semibold" for="machine_id">Machine *</label>
+                                        <select name="machine_id" id="machine_id" class="form-select" required="required">
+                                            <t t-foreach="machines" t-as="machine">
+                                                <option t-att-value="machine.id">
+                                                    <t t-out="machine.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="from-label fw-semibold" for="date">Preferred date *</label>
+                                        <input type="date" id="date" name="date" class="form-control" requiured="required"
+                                               t-att-value="default"/>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="from-label fw-semibold" for="description">Description *</label>
+                                        <textarea name="description" id="description" rows="4" class="form-control" ></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary rounded-3 px-3">
+                                        Submit
+                                    </button>
+                                </form>
+<!--                            </div>-->
+                        </div>
+                        <div class="col-12 col-lg-5 offset-lg-1">
+                                <img src="/machine/static/service-and-repair.jpg" class="img img-fluid rounded" alt="service and repair" loading="lazy"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+        <template id="service_created_template" name="service created">
+            <t t-call="website.layout">
+                <section class="d-flex align-items-center justify-content-center py-5">
+                    <div class="text-center">
+                        <h3 class="text-success mb-3">Your request has been submitted</h3>
+                        <h2>Thank you</h2>
+                    </div>
+                </section>
+            </t>
+        </template>
+        <record id="service_form_website" model="website.menu" >
+            <field name="name">New service</field>
+            <field name="url">/website/service/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">11</field>
+        </record>
+   </data>
+</odoo>
+
+
+
+
+
+
+
+
+
+

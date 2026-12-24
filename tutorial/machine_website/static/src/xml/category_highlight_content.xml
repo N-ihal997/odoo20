@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<templates xml:space="preserve">
+    <div t-name="machine_website.machine_data">
+        <section class="machine_section">
+            <br/>
+            <center>
+                <h1 class="text-primary">Latest machines</h1>
+            </center>
+            <br/>
+            <div t-attf-id="myCarouselCards" class="carousel slide" data-bs-interval="2000" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <t t-foreach="[0,4]" t-as="start" t-key="start">
+                        <div t-if="result.machines.length > start" t-att-class="start == 0 and 'carousel-item active' or 'carousel-item'">
+                            <div class="row">
+                                <t t-foreach="result.machines.slice(start, start + 4)" t-as="machine" t-key="machine.id">
+                                    <div class="col-3 text-center">
+                                        <div class="card shadow-sm h-100">
+                                            <!-- Machine image -->
+                                            <img t-if="machine.image" t-attf-src="/web/image/machine.management/#{machine.id}/image" class="object-fit-none border rounded" style="height:250px; object-fit:cover;" t-att-alt="machine.name"/>
+                                            <img t-else="" src="/web/static/img/placeholder.png" class="object-fit-none border rounded" style="height:250px; object-fit:cover;" alt="Machine"/>
+                                            <!-- Machine information -->
+                                                <h5 class="card-title fw-bold">
+                                                    <t t-out="machine.name"/>
+                                                </h5>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <!-- Previous button -->
+                <button class="carousel-control-prev" type="button" t-attf-data-bs-target="#myCarouselCards" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <!-- Next button -->
+                <button class="carousel-control-next" type="button" t-attf-data-bs-target="#myCarouselCards" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+    </div>
+</templates>
